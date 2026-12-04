@@ -32,7 +32,7 @@ const InviteSchema = z.object({
   email: z.string().email().max(254).transform(s => s.trim().toLowerCase()),
   role:  z.enum(['gerant', 'employe']),
   // Permissions custom optionnelles (surcharge les defaults du rôle)
-  permissions: z.record(z.enum(['write', 'read', 'none'])).optional().default({}),
+  permissions: z.record(z.string(), z.enum(['write', 'read', 'none'])).optional().default({}),
 });
 
 // ── GET — liste les membres ───────────────────────────────────

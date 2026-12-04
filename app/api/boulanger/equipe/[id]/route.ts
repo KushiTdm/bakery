@@ -28,7 +28,7 @@ import { isValidUUID } from '@/lib/sanitize';
 const PatchSchema = z.object({
   role:        z.enum(['gerant', 'employe']).optional(),
   statut:      z.enum(['actif', 'suspendu']).optional(), // pas 'invite' (géré par rejoindre)
-  permissions: z.record(z.enum(['write', 'read', 'none'])).optional(),
+  permissions: z.record(z.string(), z.enum(['write', 'read', 'none'])).optional(),
 }).refine(data => Object.keys(data).length > 0, {
   message: 'Au moins un champ requis (role, statut ou permissions)',
 });
