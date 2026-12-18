@@ -6,7 +6,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSupabaseAdmin } from '@/lib/supabase';
 import { getBoulangerSession, canAccess } from '@/lib/auth-boulanger';
-import { renderToStream } from '@react-pdf/renderer';
+import { renderToStream, type DocumentProps } from '@react-pdf/renderer';
 import { createElement } from 'react';
 import RapportMensuelPdf from '@/components/boulanger/rapport-mensuel-pdf';
 
@@ -58,7 +58,7 @@ export async function GET(req: NextRequest) {
     ville:          (boul?.ville as string | null) ?? null,
   });
 
-  const stream = await renderToStream(element as React.ReactElement);
+  const stream = await renderToStream(element as React.ReactElement<DocumentProps>);
 
   const filename = `rapport-mensuel-${mois.slice(0, 7)}.pdf`;
 
